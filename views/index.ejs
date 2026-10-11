@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog Mobil</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="label">TOKO MOBIL</p>
+      <h1>Temukan mobil pilihanmu.</h1>
+      <p>Lihat spesifikasi dan harga mobil yang kami tawarkan.</p>
+    </header>
+
+    <p><%= daftarMobil.length %> mobil dalam katalog</p>
+
+    <section class="grid">
+      <% if (daftarMobil.length === 0) { %>
+        <p>Belum ada data mobil.</p>
+      <% } %>
+
+      <% daftarMobil.forEach(mobil => { %>
+        <article class="card">
+          <span class="status"><%= mobil.status %></span>
+
+          <h2><%= mobil.merek %> <%= mobil.model %></h2>
+
+          <p class="price">
+            <%= Number(mobil.harga).toLocaleString("id-ID", {
+              style: "currency",
+              currency: "IDR",
+              maximumFractionDigits: 0
+            }) %>
+          </p>
+
+          <dl>
+            <div>
+              <dt>Tahun</dt>
+              <dd><%= mobil.tahun %></dd>
+            </div>
+            <div>
+              <dt>Kilometer</dt>
+              <dd><%= Number(mobil.kilometer).toLocaleString("id-ID") %> km</dd>
+            </div>
+            <div>
+              <dt>Transmisi</dt>
+              <dd><%= mobil.transmisi %></dd>
+            </div>
+            <div>
+              <dt>Bahan bakar</dt>
+              <dd><%= mobil.bahan_bakar %></dd>
+            </div>
+            <div>
+              <dt>Lokasi</dt>
+              <dd><%= mobil.lokasi %></dd>
+            </div>
+          </dl>
+
+          <p class="description">
+            <%= mobil.deskripsi || "Belum ada deskripsi." %>
+          </p>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+</body>
+</html>
