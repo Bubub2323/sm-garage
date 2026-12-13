@@ -1,0 +1,52 @@
+<%- include("../head", {title:"Dashboard admin"}) %>
+<%- include("nav") %>
+  <main class="admin-main">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">DASHBOARD</p>
+        <h1>Kelola koleksimu.</h1>
+        <p>Semua informasi mobil, di satu tempat.</p>
+      </div>
+      <a class="button" href="/admin/mobil/tambah">+ Tambah mobil</a>
+    </div>
+    <% if (pesan) { %><p class="notice" role="status"><%= pesan %></p><% } %>
+    <% const tersedia = daftar.filter(m => m.status === "tersedia").length %>
+    <div class="stats">
+      <article><span>Total mobil</span><strong><%= daftar.length %></strong></article>
+      <article><span>Tersedia</span><strong><%= tersedia %></strong></article>
+      <article><span>Terjual</span><strong><%= daftar.length - tersedia %></strong></article>
+    </div>
+    <% if (!daftar.length) { %>
+      <p class="empty">Belum ada mobil. Pilih Tambah mobil untuk mulai mengisi katalog.</p>
+    <% } else { %>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mobil</th><th>Harga</th><th>Tahun / Kilometer</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <% for (const m of daftar) { %>
+              <tr>
+                <td><a href="/mobil/<%= m.id %>" class="table-car">
+                  <img src="<%= m.gambar %>" alt="">
+                  <div><strong><%= m.nama %></strong><small><%= m.lokasi %> · <%= m.transmisi %></small></div>
+                </a></td>
+                <td><%= rupiah(m.harga) %></td>
+                <td><%= m.tahun %> / <%= km(m.kilometer) %></td>
+                <td><span class="badge"><%= m.status %></span></td>
+                <td>
+                  <div class="actions">
+                    <a href="/admin/mobil/<%= m.id %>/edit">Edit</a>
+                    <form method="post" action="/admin/mobil/<%= m.id %>/hapus" class="delete-form" data-name="<%= m.nama %>">
+                      <input type="hidden" name="_csrf" value="<%= csrf %>">
+                      <button class="danger">Hapus</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

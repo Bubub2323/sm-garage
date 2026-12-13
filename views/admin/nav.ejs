@@ -1,0 +1,13 @@
+<body class="admin-page">
+  <header class="site-nav">
+    <a class="brand" href="/"><%= toko.nama %></a>
+    <span class="admin-tag">ADMIN PANEL</span>
+    <nav>
+      <a href="/">Lihat website</a>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="pill">Keluar</button>
+      </form>
+    </nav>
+  </header>
+  <script defer src="/admin.js"></script>

@@ -2,18 +2,24 @@
   "name": "websitemobil",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.cjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.cjs",
+    "start": "node server.cjs",
+    "contoh": "node contoh.cjs",
+    "admin": "node akun.cjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@fontsource-variable/albert-sans": "^5.3.1",
     "dotenv": "^18.0.7",
     "ejs": "^7.0.1",
     "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
     "pg": "^8.23.1"
   }
 }

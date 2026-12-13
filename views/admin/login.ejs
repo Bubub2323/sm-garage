@@ -1,0 +1,18 @@
+<%- include("../head", {title:"Login admin"}) %>
+<body class="login-page">
+  <a class="brand" href="/"><%= toko.nama %></a>
+  <main class="login-card">
+    <p class="eyebrow">KHUSUS PENGELOLA</p>
+    <h1>Selamat datang<br>kembali.</h1>
+    <p>Masuk untuk mengelola koleksi mobil.</p>
+    <% if (error) { %><div role="alert" class="error"><%= error %></div><% } %>
+    <form method="post" action="/admin/login">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>Nama<input name="username" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password" maxlength="255"></label>
+      <button class="button">Masuk ke dashboard</button>
+    </form>
+    <a href="/">Kembali ke website</a>
+  </main>
+</body>
+</html>

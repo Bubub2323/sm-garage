@@ -1,69 +1,126 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Katalog Mobil</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <main class="container">
-    <header>
-      <p class="label">TOKO MOBIL</p>
-      <h1>Temukan mobil pilihanmu.</h1>
-      <p>Lihat spesifikasi dan harga mobil yang kami tawarkan.</p>
-    </header>
-
-    <p><%= daftarMobil.length %> mobil dalam katalog</p>
-
-    <section class="grid">
-      <% if (daftarMobil.length === 0) { %>
-        <p>Belum ada data mobil.</p>
-      <% } %>
-
-      <% daftarMobil.forEach(mobil => { %>
-        <article class="card">
-          <span class="status"><%= mobil.status %></span>
-
-          <h2><%= mobil.merek %> <%= mobil.model %></h2>
-
-          <p class="price">
-            <%= Number(mobil.harga).toLocaleString("id-ID", {
-              style: "currency",
-              currency: "IDR",
-              maximumFractionDigits: 0
-            }) %>
-          </p>
-
-          <dl>
-            <div>
-              <dt>Tahun</dt>
-              <dd><%= mobil.tahun %></dd>
-            </div>
-            <div>
-              <dt>Kilometer</dt>
-              <dd><%= Number(mobil.kilometer).toLocaleString("id-ID") %> km</dd>
-            </div>
-            <div>
-              <dt>Transmisi</dt>
-              <dd><%= mobil.transmisi %></dd>
-            </div>
-            <div>
-              <dt>Bahan bakar</dt>
-              <dd><%= mobil.bahan_bakar %></dd>
-            </div>
-            <div>
-              <dt>Lokasi</dt>
-              <dd><%= mobil.lokasi %></dd>
-            </div>
-          </dl>
-
-          <p class="description">
-            <%= mobil.deskripsi || "Belum ada deskripsi." %>
-          </p>
-        </article>
-      <% }) %>
-    </section>
-  </main>
+<%- include("head", {title:"Drive your story"}) %>
+<body class="store">
+<section class="hero" aria-label="Mobil pilihan">
+  <div class="dotgrid"></div>
+  <header class="nav">
+    <button class="menu circle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-links">☰</button>
+    <a class="brand" href="/"><%= toko.nama %></a>
+    <div class="nav-right">
+      <a class="contact-link" href="#kontak">Kontak</a>
+      <a class="pill" href="#katalog">Lihat koleksi</a>
+    </div>
+  </header>
+  <nav class="dropdown" id="menu-links" hidden>
+    <a href="#katalog">Katalog mobil</a>
+    <a href="https://wa.me/<%= toko.whatsapp %>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a href="<%= toko.instagram %>" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </nav>
+  <div class="hero-kicker">PILIH MOBILNYA. MULAI CERITANYA.</div>
+  <h1>DRIVE OUT</h1>
+  <div class="stage" aria-label="Geser untuk memilih mobil"></div>
+  <button class="prev arrow" aria-label="Mobil sebelumnya">←</button>
+  <button class="next arrow" aria-label="Mobil berikutnya">→</button>
+  <div class="slide-meta">
+    <span class="slide-count"></span>
+    <div class="slide-dots"></div>
+    <button class="pause" aria-label="Jeda slideshow">Ⅱ</button>
+  </div>
+  <section class="spec-panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow" id="hero-info">MOBIL PILIHAN</p>
+        <h2 id="hero-name">Koleksi mobil</h2>
+      </div>
+      <a id="hero-detail" class="pill" href="#katalog">Lihat detail</a>
+    </div>
+    <dl class="specs">
+      <div><dt>Harga</dt><dd id="hero-price">—</dd></div>
+      <div><dt>Tahun</dt><dd id="hero-year">—</dd></div>
+      <div><dt>Jarak tempuh</dt><dd id="hero-km">—</dd></div>
+      <div><dt>Transmisi</dt><dd id="hero-trans">—</dd></div>
+      <div><dt>Bahan bakar</dt><dd id="hero-fuel">—</dd></div>
+      <div><dt>Lokasi</dt><dd id="hero-place">—</dd></div>
+    </dl>
+  </section>
+  <% if (pilihan.length === 1) { %>
+    <a class="mobile-catalog" href="#katalog">Lihat koleksi <span aria-hidden="true">↓</span></a>
+  <% } %>
+  <p class="sr-only" id="announce" aria-live="polite"></p>
+</section>
+<main id="katalog" class="catalog">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">TEMUKAN YANG COCOK</p>
+      <h2>Koleksi mobil.</h2>
+    </div>
+    <p id="jumlah" role="status"><%= daftar.length %> mobil dalam katalog</p>
+  </div>
+  <form class="filters" role="search">
+    <label>Cari mobil<input type="search" name="search" placeholder="Merek atau model"></label>
+    <label>Transmisi
+      <select name="trans">
+        <option value="">Semua transmisi</option>
+        <% for (const t of new Set(daftar.map(m => m.transmisi))) { %><option><%= t %></option><% } %>
+      </select>
+    </label>
+    <label>Status
+      <select name="status">
+        <option value="">Semua status</option>
+        <option value="tersedia">Tersedia</option>
+        <option value="terjual">Terjual</option>
+      </select>
+    </label>
+    <label>Tahun
+      <select name="year">
+        <option value="">Semua tahun</option>
+        <% for (const t of new Set(daftar.map(m => m.tahun).sort((a,b) => b-a))) { %><option><%= t %></option><% } %>
+      </select>
+    </label>
+    <label>Harga min. (Rp)<input type="number" name="minimum" min="0" placeholder="0"></label>
+    <label>Harga maks. (Rp)<input type="number" name="maximum" min="0" placeholder="Tanpa batas"></label>
+    <button type="reset" class="text-button">Reset filter</button>
+  </form>
+  <div class="cards">
+    <% for (const m of daftar) { %>
+      <a class="car-card" href="/mobil/<%= m.id %>" data-search="<%= m.nama.toLowerCase() %>"
+         data-trans="<%= m.transmisi %>" data-status="<%= m.status %>" data-year="<%= m.tahun %>" data-price="<%= m.harga %>">
+        <div class="card-image">
+          <span class="badge"><%= m.status %></span>
+          <img src="<%= m.gambar %>" alt="<%= m.nama %>" loading="lazy">
+        </div>
+        <div class="card-body">
+          <p><%= m.tahun %> · <%= km(m.kilometer) %> · <%= m.transmisi %></p>
+          <h3><%= m.nama %></h3>
+          <strong><%= rupiah(m.harga) %></strong>
+          <span><%= m.lokasi %></span>
+        </div>
+      </a>
+    <% } %>
+  </div>
+  <p class="empty" <%= daftar.length ? "hidden" : "" %>><%= daftar.length ? "Belum ada mobil yang sesuai." : "Belum ada mobil dalam katalog." %></p>
+</main>
+<footer id="kontak">
+  <div>
+    <a class="brand" href="/"><%= toko.nama %></a>
+    <span class="store-location"><%= toko.lokasi %></span>
+  </div>
+  <nav class="contacts" aria-label="Kontak toko">
+    <a href="<%= toko.instagram %>" target="_blank" rel="noopener noreferrer">
+      <span>Instagram</span>@<%= toko.nama %>
+    </a>
+    <a href="https://wa.me/<%= toko.whatsapp %>" target="_blank" rel="noopener noreferrer">
+      <span>WhatsApp</span><%= toko.telepon %>
+    </a>
+  </nav>
+</footer>
+<div id="slide-data" hidden>
+  <% for (const m of pilihan) { %>
+    <i data-id="<%= m.id %>" data-name="<%= m.nama %>" data-photo="<%= m.gambar %>"
+       data-color="<%= m.warna %>" data-status="<%= m.status %>"
+       data-price="<%= rupiah(m.harga) %>" data-year="<%= m.tahun %>" data-km="<%= km(m.kilometer) %>"
+       data-trans="<%= m.transmisi %>" data-fuel="<%= m.bahan_bakar %>" data-place="<%= m.lokasi %>"></i>
+  <% } %>
+</div>
+<script src="/katalog.js"></script>
 </body>
 </html>

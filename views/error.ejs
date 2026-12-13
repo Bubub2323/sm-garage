@@ -1,0 +1,10 @@
+<%- include("head", {title: "Kesalahan " + status}) %>
+<body class="login-page">
+  <a class="brand" href="/"><%= toko.nama %></a>
+  <main class="login-card">
+    <p class="eyebrow">KESALAHAN <%= status %></p>
+    <h1><%= pesan %></h1>
+    <a class="button" href="/">Ke katalog</a>
+  </main>
+</body>
+</html>

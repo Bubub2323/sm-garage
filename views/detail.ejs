@@ -1,0 +1,40 @@
+<%- include("head", {title: mobil.nama}) %>
+<body>
+  <header class="site-nav">
+    <a class="brand" href="/"><%= toko.nama %></a>
+    <a href="/#katalog">Kembali ke katalog</a>
+  </header>
+  <main class="detail">
+    <div class="detail-image">
+      <img src="<%= mobil.gambar %>" alt="<%= mobil.nama %>">
+    </div>
+    <section>
+      <span class="badge"><%= mobil.status %></span>
+      <h1><%= mobil.merek %><br><%= mobil.model %></h1>
+      <h2><%= rupiah(mobil.harga) %></h2>
+      <dl class="detail-specs">
+        <div><dt>Tahun</dt><dd><%= mobil.tahun %></dd></div>
+        <div><dt>Kilometer</dt><dd><%= km(mobil.kilometer) %></dd></div>
+        <div><dt>Transmisi</dt><dd><%= mobil.transmisi %></dd></div>
+        <div><dt>Bahan bakar</dt><dd><%= mobil.bahan_bakar %></dd></div>
+        <div><dt>Lokasi</dt><dd><%= mobil.lokasi %></dd></div>
+      </dl>
+      <p class="description"><%= mobil.deskripsi %></p>
+      <% if (mobil.status === "terjual") { %>
+        <p class="notice">Mobil ini sudah terjual. <a href="/#katalog">Lihat koleksi lainnya</a></p>
+      <% } %>
+      <nav class="detail-contacts" aria-label="Kontak toko">
+        <% if (mobil.status === "tersedia") { %>
+          <% const pesan = 'Halo ' + toko.nama + ', saya tertarik dengan ' + mobil.nama + ' tahun ' + mobil.tahun + ' (ID ' + mobil.id + '). Apakah masih tersedia?' %>
+          <a class="button" href="https://wa.me/<%= mobil.whatsapp || toko.whatsapp %>?text=<%= encodeURIComponent(pesan) %>" target="_blank" rel="noopener noreferrer">
+            <span>Chat WhatsApp</span><small><%= mobil.whatsapp ? '+' + mobil.whatsapp : toko.telepon %></small>
+          </a>
+        <% } %>
+        <a class="pill" href="<%= toko.instagram %>" target="_blank" rel="noopener noreferrer">
+          <span>Instagram</span><small>@<%= toko.nama %></small>
+        </a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

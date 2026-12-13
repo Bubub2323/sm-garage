@@ -1,0 +1,52 @@
+<% const title = mobil.id ? "Edit mobil" : "Tambah mobil" %>
+<%- include("../head", {title}) %>
+<%- include("nav") %>
+  <main class="admin-main form-main">
+    <a href="/admin">Kembali ke dashboard</a>
+    <h1><%= title %>.</h1>
+    <% if (masalah.length) { %>
+      <div class="error" role="alert">
+        <% for (const pesan of masalah) { %><div><%= pesan %></div><% } %>
+      </div>
+    <% } %>
+    <form class="car-form" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="form-fields">
+        <label>Merek<input name="merek" value="<%= mobil.merek %>" required maxlength="50"></label>
+        <label>Model / Varian<input name="model" value="<%= mobil.model %>" required maxlength="100"></label>
+        <label>Tahun<input name="tahun" type="number" value="<%= mobil.tahun %>" required min="1886" max="<%= new Date().getFullYear()+1 %>"></label>
+        <label>Kilometer<input name="kilometer" type="number" value="<%= mobil.kilometer %>" required min="0" max="2147483647"></label>
+        <label>Harga (Rp)<input name="harga" type="number" value="<%= mobil.harga %>" required min="0.01" step="0.01" max="9999999999999.99"></label>
+        <label>Lokasi<input name="lokasi" value="<%= mobil.lokasi %>" required maxlength="100"></label>
+        <% for (const [key, label, opsi] of [
+          ["transmisi", "Transmisi", ["Manual","Otomatis","CVT"]],
+          ["bahan_bakar", "Bahan bakar", ["Bensin","Diesel","Listrik","Hybrid"]],
+          ["status", "Status", ["tersedia","terjual"]]
+        ]) { %>
+          <label><%= label %>
+            <select name="<%= key %>" required>
+              <% if (mobil[key] && !opsi.includes(mobil[key]) && key !== "status") opsi.push(mobil[key]) %>
+              <% for (const pilihan of opsi) { %>
+                <option <%= mobil[key] === pilihan ? "selected" : "" %>><%= pilihan %></option>
+              <% } %>
+            </select>
+          </label>
+        <% } %>
+        <label>Warna gradasi hero<input type="color" name="warna" value="<%= mobil.warna %>"></label>
+        <label class="full">WhatsApp khusus (kosongkan untuk memakai nomor toko)
+          <input type="tel" name="whatsapp" value="<%= mobil.whatsapp %>" maxlength="24" placeholder="<%= toko.telepon %>">
+        </label>
+        <label class="full">Deskripsi<textarea name="deskripsi" rows="5" maxlength="5000"><%= mobil.deskripsi %></textarea></label>
+      </div>
+      <aside class="upload-panel">
+        <h2>Foto mobil</h2>
+        <img id="photo-preview" src="<%= mobil.gambar %>" alt="Preview foto mobil">
+        <label>Unggah foto<input id="photo-input" type="file" name="foto" accept="image/png,image/jpeg,image/webp"></label>
+        <p>JPG, PNG, WebP · Maks. 5 MB.<br>PNG transparan tampak samping paling cocok untuk hero ini.</p>
+        <% if (mobil.ada_foto) { %><p>Kosongkan untuk mempertahankan foto lama.</p><% } %>
+      </aside>
+      <div class="form-bottom"><a href="/admin">Batal</a><button class="button">Simpan mobil</button></div>
+    </form>
+  </main>
+</body>
+</html>
