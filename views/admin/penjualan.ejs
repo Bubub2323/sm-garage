@@ -1,0 +1,62 @@
+<%- include("../head", {title:"Penjualan"}) %>
+<%- include("nav") %>
+<main class="admin-main sales">
+  <a href="/admin" class="sales-link">← Kelola mobil</a>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SIMULASI · MALANG</p>
+      <h1>Penjualan</h1>
+      <p>Data latihan terpisah dari stok toko. Pilih nota untuk melihat pembayaran.</p>
+    </div>
+  </div>
+  <% if (pesan) { %><p class="notice" role="status"><%= pesan %></p><% } %>
+  <% const uang = n => rupiah(Number(n)), total = k => uang(merek.reduce((n,r) => n + Number(r[k]), 0)) %>
+  <div class="stats">
+    <article><span>Nilai penjualan</span><strong><%= total('nilai') %></strong></article>
+    <article><span>Sudah diterima</span><strong><%= total('diterima') %></strong></article>
+    <article><span>Sisa tagihan</span><strong><%= total('sisa') %></strong></article>
+  </div>
+  <h2>Daftar nota</h2>
+  <% for (const n of nota) { %>
+    <details>
+      <summary>
+        <b><%= n.nota %> · <%= n.nama %></b>
+        <span><%= n.merek %> <%= n.tipe %> <%= n.tahun %></span>
+        <strong><%= Number(n.sisa) ? 'Sisa ' + uang(n.sisa) : 'Lunas' %></strong>
+      </summary>
+      <div class="sales-body">
+        <p>Harga pada <%= n.tanggal %> sebesar <b><%= uang(n.harga) %></b></p>
+        <ol>
+          <% for (const b of n.riwayat || []) { %>
+            <li><%= b.tanggal %> · <%= uang(b.jumlah) %></li>
+          <% } %>
+        </ol>
+        <% if (Number(n.sisa)>0) { %>
+          <form method="post" action="/admin/penjualan/<%= n.nota %>/bayar">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <input type="hidden" name="urutan" value="<%= n.berikut %>">
+            <label>Pembayaran (Rp)
+              <input type="number" min="1" max="<%= n.sisa %>" name="jumlah" value="<%= n.sisa %>" required>
+            </label>
+            <button class="pill" name="aksi" value="latihan">Coba tanpa menyimpan</button>
+            <button class="button" name="aksi" value="simpan">Simpan pembayaran</button>
+          </form>
+        <% } %>
+      </div>
+    </details>
+  <% } %>
+  <h2>Rekap per merek</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Merek</th><th>Unit</th><th>Penjualan</th><th>Diterima</th><th>Sisa</th></tr></thead>
+    <tbody>
+    <% for (const r of merek) { %>
+      <tr><td><%= r.merek %></td><td><%= r.unit %> unit</td>
+        <% for (const [k,label] of [['nilai','Penjualan'],['diterima','Diterima'],['sisa','Sisa']]) { %>
+          <td><span><%= label %> </span><%= uang(r[k]) %></td>
+        <% } %>
+      </tr>
+    <% } %>
+    </tbody>
+  </table></div>
+</main>
+</body></html>

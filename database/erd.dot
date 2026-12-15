@@ -1,0 +1,17 @@
+digraph Penjualan {
+  graph [ranksep=0.60, nodesep=0.70, pad=0.18, bgcolor="white", splines=ortho];
+  node [shape=Mrecord, style=filled, fillcolor="#F8F5F7", color="#782956",
+        fontname="Arial", fontsize=15, fontcolor="#25212C", margin="0.20,0.12"];
+  edge [color="#782956", penwidth=1.5, dir=both, arrowtail=teetee, arrowhead=crowodot, arrowsize=1.0];
+  model [label="{MODEL|PK  id_model\l      merek\l      tipe\l}"];
+  unit [label="{UNIT|PK  id_unit\lFK  id_model\l      tahun\l}"];
+  pelanggan [label="{PELANGGAN|PK  id_pelanggan\l      nama\l      kecamatan\l}"];
+  penjualan [label="{PENJUALAN|PK  nota\l      tanggal\lFK  id_pelanggan\lFK  id_unit (unik)\l      harga\l}"];
+  pembayaran [label="{PEMBAYARAN|PK, FK  nota\lPK        urutan\l             tanggal\l             jumlah\l}"];
+  {rank=same; model; unit;}
+  {rank=same; pelanggan; penjualan; pembayaran;}
+  model -> unit;
+  unit -> penjualan [arrowhead=teeodot];
+  pelanggan -> penjualan;
+  penjualan -> pembayaran;
+}

@@ -4,6 +4,7 @@
   "description": "",
   "main": "server.cjs",
   "scripts": {
+    "demo": "node database/pasang.cjs",
     "test": "node --test test/*.test.cjs",
     "start": "node server.cjs",
     "contoh": "node contoh.cjs",

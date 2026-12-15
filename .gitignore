@@ -3,3 +3,5 @@ node_modules/
 .env
 .env.*
 !.env.example
+# Laporan dan materi presentasi berisi identitas mahasiswa.
+/tugas/

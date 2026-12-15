@@ -156,6 +156,8 @@ function buatApp(db) {
     res.render("admin/index", { daftar, pesan });
   });
 
+  require("./penjualan.cjs")(app, db, cekToken);
+
   async function muatForm(req, res, next) {
     const data = req.params.id
       ? await mobil.cari(db, req.params.id)

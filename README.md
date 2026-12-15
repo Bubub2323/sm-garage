@@ -28,9 +28,17 @@ Saat mulai, server menambahkan kolom opsional `foto` (bytea), `warna` (varchar 7
 - Carousel menampilkan hingga delapan mobil, mendahulukan yang tersedia lalu ID terbaru. Semua mobil tetap bisa ditemukan di katalog.
 - **Hapus** menghapus baris beserta fotonya setelah konfirmasi.
 
+## Demo penjualan
+
+Jalankan `npm run demo` satu kali untuk membuat schema `demo_smgarageid` di database yang sama. Perintah ini memerlukan izin CREATE pada database. Jika schema sudah ada, isinya tetap utuh. Server tidak memasang ulang data saat dinyalakan.
+
+Login di `/admin` lalu pilih **Penjualan dan pembayaran (demo)**. Sembilan nota fiktif ini tidak mengubah stok `public.mobil`. Pilih N07 untuk melihat setoran Budi. **Coba tanpa menyimpan** membatalkan transaksi dengan ROLLBACK. **Simpan pembayaran** mengubah saldo demo secara permanen.
+
+Di pgAdmin, jalankan [rekap per merek](database/03_rekap.sql) atau [latihan pelunasan](database/04_latihan.sql). File [data mentah](database/unf.json) dan [diagram relasi](database/ERD.png) menunjukkan asal data dan susunan tabel.
+
 ## Pengujian
 
-`npm test` menguji validasi, autentikasi, unggah, dan CRUD. Tes integrasi menggunakan tabel sementara untuk admin dan mobil tanpa menyalin data toko. Akun PostgreSQL memerlukan izin membuat tabel sementara.
+`npm test` menguji validasi, autentikasi, unggah, CRUD, rekap dan pembayaran. Tes integrasi memakai tabel sementara untuk admin dan mobil serta schema pengujian berisi data sintetis yang dibersihkan setelah tes. Akun PostgreSQL memerlukan izin membuat tabel sementara dan schema.
 
 ## Penggunaan lokal
 
